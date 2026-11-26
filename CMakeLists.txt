@@ -8,6 +8,7 @@ project(rabin_native C)
 
 bare_target(target)
 
+fetch_package("github:holepunchto/libnapish#8cbfe78")
 fetch_package("github:holepunchto/librabin#2e4f70b")
 
 add_bare_module(rabin_native_bare)
@@ -38,20 +39,7 @@ target_link_libraries(
   ${rabin_native_node}
   PRIVATE
     $<TARGET_OBJECTS:rabin>
+    napish::static
   PUBLIC
     rabin
-)
-
-target_compile_definitions(
-  ${rabin_native_node}
-  PRIVATE
-    NAPI_VERSION=9
-)
-
-resolve_node_module(bare-compat-napi compat)
-
-target_include_directories(
-  ${rabin_native_node}
-  PRIVATE
-    "${compat}/include"
 )
